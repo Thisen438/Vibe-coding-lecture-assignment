@@ -15,10 +15,10 @@ export default function Kotti() {
   const [line, setLine] = useState(0);
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-4">
       <p
         aria-live="polite"
-        className="relative max-w-xs rounded-2xl bg-cream px-4 py-3 text-center font-semibold text-coal shadow-lg after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-cream after:content-['']"
+        className="relative min-h-16 max-w-xs rounded-2xl border border-turmeric/60 bg-coal/80 px-5 py-3 text-center font-semibold text-cream shadow-[0_0_30px_-4px] shadow-turmeric/50 backdrop-blur after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-turmeric/60 after:content-['']"
       >
         {LINES[line]}
       </p>
@@ -26,18 +26,23 @@ export default function Kotti() {
         type="button"
         onClick={() => setLine((line + 1) % LINES.length)}
         aria-label="Tap Kotti to hear another line"
-        className="rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-4 focus-visible:outline-turmeric"
+        className="relative rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-4 focus-visible:outline-turmeric"
       >
-        <KottiSvg />
+        <span aria-hidden="true" className="absolute inset-6 -z-10 rounded-full bg-chilli/50 blur-3xl" />
+        <span className="bob block">
+          <KottiSvg />
+        </span>
       </button>
-      <span className="text-sm text-cream/60">Tap Kotti 👆</span>
+      <span className="rounded-full border border-cream/15 bg-cream/5 px-3 py-1 text-sm text-cream/70">
+        Tap Kotti 👆
+      </span>
     </div>
   );
 }
 
 function KottiSvg() {
   return (
-    <svg viewBox="0 0 240 230" className="h-56 w-56 sm:h-64 sm:w-64" aria-hidden="true">
+    <svg viewBox="0 0 240 230" className="h-56 w-56 sm:h-64 sm:w-64 lg:h-80 lg:w-80" aria-hidden="true">
       {/* left spatula */}
       <g className="chop-left">
         <rect x="18" y="40" width="34" height="46" rx="5" fill="#cfd6dc" stroke="#14110f" strokeWidth="4" />

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-coal: #14110f;
-  --color-ember: #201a16;
+  --color-coal: #0b0807;
+  --color-ember: #1a1310;
   --color-ash: #3a302a;
-  --color-chilli: #e63946;
-  --color-turmeric: #f4b400;
+  --color-chilli: #ff3b4e;
+  --color-turmeric: #ffc21a;
   --color-cream: #fdf3e1;
   --font-sans: var(--font-inter);
   --font-display: var(--font-baloo);
@@ -20,7 +20,56 @@ body {
   color: var(--color-cream);
 }
 
-/* Kotti's spatulas chop on a loop */
+/* ---------- Neon signage ---------- */
+.neon-red {
+  color: #ffe3e6;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--color-chilli), 0 0 28px var(--color-chilli), 0 0 60px var(--color-chilli);
+}
+.neon-yellow {
+  color: #fff4cc;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--color-turmeric), 0 0 30px var(--color-turmeric);
+}
+.flicker { animation: flicker 5s infinite; }
+@keyframes flicker {
+  0%, 18%, 20%, 22%, 60%, 62%, 100% { opacity: 1; }
+  19%, 21%, 61% { opacity: 0.35; }
+}
+
+/* ---------- Background glow blobs ---------- */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  opacity: 0.22;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to { transform: translate(40px, -40px) scale(1.2); }
+}
+
+/* ---------- Rising embers ---------- */
+.ember {
+  position: absolute;
+  bottom: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-turmeric);
+  box-shadow: 0 0 10px 3px var(--color-chilli);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(30px, -620px); opacity: 0; }
+}
+
+/* ---------- Kotti ---------- */
+.bob { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob {
+  50% { transform: translateY(-10px); }
+}
 @keyframes chop-left {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-28deg); }
@@ -39,8 +88,37 @@ body {
   transform-origin: 10% 90%;
   animation: chop-right 0.6s ease-in-out infinite 0.3s;
 }
+/* ---------- Spinning gradient border (featured price) ---------- */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-border {
+  background: conic-gradient(from var(--angle), var(--color-chilli), var(--color-turmeric), #ff8a00, var(--color-chilli));
+  animation: spin 4s linear infinite;
+  box-shadow: 0 0 40px -6px var(--color-chilli);
+}
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+/* ---------- Scroll reveal (pure CSS; browsers without support just show content) ---------- */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .chop-left, .chop-right { animation: none; }
+  .flicker, .blob, .ember, .bob, .chop-left, .chop-right, .glow-border, .reveal {
+    animation: none !important;
+  }
+  .ember { display: none; }
 }

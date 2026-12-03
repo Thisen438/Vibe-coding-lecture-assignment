@@ -59,7 +59,9 @@ Waitlist signup: an email form that saves to a Supabase table and shows a live
 
 ## Connectors
 
-- Vercel: connected and verified (account reachable, team `senarathnathisen-1656`, Hobby plan)
+- Vercel: connected and verified (team `senarathnathisen-1656`, Hobby plan). Project `kottu-express`,
+  linked to the GitHub repo; every push to `main` deploys. Public URL: https://kottu-express.vercel.app
+  (the `-senarathnathisen-1656` aliases are behind Vercel login protection; share the URL above).
 - Supabase: connected and verified. Org "Kottu Espress", project "Kottu Express"
   (ref `sfiyeohfsbjqprxdcaym`, region ap-northeast-1). Schema in `supabase/schema.sql`.
   Env vars: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (in `.env.local`, never committed).
