@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import Kotti from "./components/Kotti";
 import Waitlist from "./components/Waitlist";
@@ -30,6 +31,13 @@ const TIERS = [
   },
 ];
 
+const MENU = [
+  { name: "Chicken Kottu", desc: "Chopped godhamba roti, shredded chicken, leeks and curry gravy.", price: "LKR 1,450", spice: 2, img: "/menu/chicken.webp" },
+  { name: "Cheese Kottu", desc: "The late-night legend, smothered in melted cheese.", price: "LKR 1,690", spice: 1, img: "/menu/cheese.webp", pick: true },
+  { name: "Egg Kottu", desc: "Scrambled egg, green chillies and crispy leeks.", price: "LKR 1,150", spice: 2, img: "/menu/egg.webp" },
+  { name: "Veg Kottu", desc: "Cabbage, carrot, leeks and onion, chopped fresh.", price: "LKR 990", spice: 1, img: "/menu/veg.webp" },
+];
+
 const PROMPTS = [
   "The task is to make a site with a start up name, tagline and a button along with a mascot that speaks at least once with three features or benefits. Include one interactive element that works. Pricing should be in LKR, at least 2 tiers… Use Vercel and Supabase… it should be Live on a public link and works on a phone.",
   "Lets do this as a step by step process first lets plan how we should process and ask me questions when making it as well. First lets finalize the tech stack i was thinking of Next.js.",
@@ -44,6 +52,9 @@ const EMBERS = [
 
 const card =
   "reveal rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-turmeric/50 hover:shadow-[0_0_40px_-8px] hover:shadow-turmeric/40";
+// Soft coloured light behind a section, so the page isn't one flat black void
+const glow = "pointer-events-none absolute -z-10 size-[34rem] rounded-full blur-[120px]";
+const divider = "absolute inset-x-0 top-0 mx-auto h-px max-w-4xl bg-linear-to-r from-transparent via-white/15 to-transparent";
 const eyebrow = "text-sm font-bold uppercase tracking-[0.3em] text-turmeric";
 const heading =
   "mt-2 bg-linear-to-r from-cream via-turmeric to-chilli bg-clip-text font-display text-4xl font-extrabold text-transparent sm:text-5xl";
@@ -72,7 +83,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div aria-hidden="true">
@@ -111,7 +122,9 @@ export default function Home() {
         </section>
 
         {/* Features */}
-        <section className="mx-auto max-w-6xl px-4 py-20">
+        <section className="relative mx-auto max-w-6xl px-4 py-20">
+          <div aria-hidden="true" className={`${glow} -left-48 top-10 bg-chilli/20`} />
+          <div aria-hidden="true" className={divider} />
           <div className="reveal text-center">
             <p className={eyebrow}>Why us</p>
             <h2 className={heading}>Why Kottu Express?</h2>
@@ -132,8 +145,57 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Menu */}
+        <section className="relative mx-auto max-w-6xl px-4 py-20">
+          <div aria-hidden="true" className={`${glow} -right-48 top-20 bg-turmeric/15`} />
+          <div aria-hidden="true" className={divider} />
+          <div className="reveal text-center">
+            <p className={eyebrow}>On the griddle tonight</p>
+            <h2 className={heading}>The menu</h2>
+            <p className="mt-3 text-cream/60">Chopped to order. Clack-clack-clack.</p>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {MENU.map((m) => (
+              <article
+                key={m.name}
+                className="reveal group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-turmeric/50 hover:shadow-[0_0_40px_-8px] hover:shadow-turmeric/40"
+              >
+                <div className="relative aspect-video overflow-hidden">
+                  <Image
+                    src={m.img}
+                    alt={m.name}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-coal/90 via-transparent to-transparent" />
+                  {m.pick && (
+                    <span className="absolute left-3 top-3 rounded-full bg-turmeric px-3 py-1 text-xs font-extrabold text-coal shadow-[0_0_16px] shadow-turmeric/70">
+                      Kotti&apos;s pick
+                    </span>
+                  )}
+                  <p className="absolute bottom-3 right-3 rounded-full bg-coal/80 px-3 py-1 font-display text-lg font-extrabold text-turmeric backdrop-blur">
+                    {m.price}
+                  </p>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-xl font-bold">{m.name}</h3>
+                    <span aria-label={`Spice level ${m.spice} of 3`} title={`Spice ${m.spice}/3`}>
+                      {"🌶️".repeat(m.spice)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-cream/65">{m.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* Pricing */}
-        <section className="mx-auto max-w-6xl px-4 py-20">
+        <section className="relative mx-auto max-w-6xl px-4 py-20">
+          <div aria-hidden="true" className={`${glow} left-1/2 top-1/3 -translate-x-1/2 bg-orange-600/15`} />
+          <div aria-hidden="true" className={divider} />
           <div className="reveal text-center">
             <p className={eyebrow}>Pricing</p>
             <h2 className={heading}>Simple pricing</h2>
@@ -186,7 +248,9 @@ export default function Home() {
         </section>
 
         {/* How we built this */}
-        <section className="mx-auto max-w-4xl px-4 py-20">
+        <section className="relative mx-auto max-w-4xl px-4 py-20">
+          <div aria-hidden="true" className={`${glow} -left-56 top-1/4 bg-chilli/15`} />
+          <div aria-hidden="true" className={divider} />
           <div className="reveal text-center">
             <p className={eyebrow}>Behind the griddle</p>
             <h2 className={heading}>How we built this</h2>
