@@ -25,7 +25,16 @@ export default function WaitlistForm({ initialCount }: { initialCount: number | 
           </>
         )}
       </p>
-      <form action={action} className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
+      <form action={action} className="relative flex w-full max-w-md flex-col gap-3 sm:flex-row">
+        {/* Honeypot for bots; off-screen and skipped by keyboard and screen readers */}
+        <input
+          type="text"
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] size-px opacity-0"
+        />
         <label htmlFor="email" className="sr-only">
           Email address
         </label>

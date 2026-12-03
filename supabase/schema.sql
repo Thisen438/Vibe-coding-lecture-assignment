@@ -7,6 +7,8 @@ create table if not exists public.waitlist (
 );
 
 alter table public.waitlist enable row level security;
+-- Least privilege: drop Supabase's default grants, then allow only inserts from the public role.
+revoke all on public.waitlist from anon, authenticated;
 grant insert on public.waitlist to anon;
 
 drop policy if exists "Anyone can join the waitlist" on public.waitlist;
